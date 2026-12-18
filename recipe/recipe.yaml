@@ -1,8 +1,8 @@
 schema_version: 1
 
 context:
-  version: 3.1.0
-  sha256: b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
+  version: "3.1.1"
+  sha256: a075b2114163d74050edb00c8b693d8ef29090ec0c3766ae729283520c4eb777
   name: sphinx_rtd_theme
 
 recipe:
@@ -14,7 +14,7 @@ source:
   sha256: ${{ sha256 }}
 
 build:
-  number: 2
+  number: 0
 
 outputs:
   - package:
