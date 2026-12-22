@@ -1,27 +1,25 @@
 schema_version: 1
 
 context:
-  version: 3.1.0
-  sha256: b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
-  name: sphinx_rtd_theme
+  version: "3.1.1"
 
 recipe:
-  name: ${{ name }}
+  name: sphinx_rtd_theme
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: ${{ sha256 }}
+  url: https://files.pythonhosted.org/packages/source/s/sphinx_rtd_theme/sphinx_rtd_theme-${{ version }}.tar.gz
+  sha256: a075b2114163d74050edb00c8b693d8ef29090ec0c3766ae729283520c4eb777
 
 build:
-  number: 2
+  number: 0
 
 outputs:
   - package:
-      name: ${{ name }}
+      name: sphinx_rtd_theme
     build:
       noarch: python
-      script: python -m pip install . --no-deps --no-build-isolation --disable-pip-version-check -vv
+      script: ${{ PYTHON }} -m pip install . -vv
     requirements:
       host:
         - python ${{ python_min }}.*
@@ -30,27 +28,31 @@ outputs:
       run:
         - python >=${{ python_min }}
         - sphinx >=6,<10
-        - docutils >0.18,<0.23
+        - docutils >0.18,<0.24
         - sphinxcontrib-jquery >=4,<5
     tests:
       - python:
           imports:
             - sphinx_rtd_theme
-          pip_check: false
-          python_version: ${{ python_min }}.*
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - '*'
   - package:
       name: sphinx-rtd-theme
     build:
       noarch: generic
     requirements:
       run:
-        - ${{ pin_subpackage(name, exact=True) }}
+        - ${{ pin_subpackage("sphinx_rtd_theme", exact=True) }}
     tests:
       - python:
           imports:
             - sphinx_rtd_theme
-          pip_check: false
-          python_version: ${{ python_min }}.*
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - '*'
 
 about:
   license: MIT
